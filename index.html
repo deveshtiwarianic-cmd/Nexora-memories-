@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b16">
+  <title>NEXORA — Private Cloud Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="grid-overlay"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA<span class="brand-sub"> PRIVATE CLOUD</span></span></a>
+    <div class="top-status"><i></i> ENCRYPTED SESSION</div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR MOMENTS. YOUR SPACE.</div>
+        <h1>A private universe<br>for <em>your memories.</em></h1>
+        <p class="lead">A personal cloud gallery designed for your photos and videos. Sign in securely and access your collection from any device.</p>
+        <div class="hero-pills"><span>✦ Private albums</span><span>✦ Cloud access</span><span>✦ Any device</span></div>
+        <div class="orbit-wrap" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">N</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span></div>
+      </div>
+      <div class="glass auth-card">
+        <div class="card-kicker">SECURE ACCESS <span>01 / 02</span></div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authSubtitle" class="muted">Sign in to enter your private gallery.</p>
+        <form id="authForm">
+          <label>Email address<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required></label>
+          <button class="primary-btn" type="submit"><span id="authButtonText">Enter gallery</span><b>↗</b></button>
+        </form>
+        <div class="auth-switch"><span id="switchText">New to NEXORA?</span> <button id="switchMode" type="button">Create account</button></div>
+        <p class="tiny-note">Your gallery is private to your account. Never share your password.</p>
+        <div id="authMessage" class="message" role="status"></div>
+      </div>
+    </section>
+
+    <section id="galleryView" class="gallery-view hidden">
+      <div class="welcome-row">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL CLOUD / GALLERY</div><h1>Your memories<span class="title-dot">.</span></h1><p class="muted" id="userLabel">Your private space</p></div>
+        <button id="logoutBtn" class="ghost-btn">Sign out ↗</button>
+      </div>
+      <div class="toolbar glass">
+        <div><strong id="itemCount">0</strong><span class="muted"> items in your cloud</span></div>
+        <label class="upload-btn" for="fileInput">＋ Add photos / videos</label>
+        <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden>
+      </div>
+      <div id="uploadProgress" class="progress-wrap hidden"><div id="progressBar"></div><span id="progressText">Uploading…</span></div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <div id="emptyState" class="empty-state glass"><div class="empty-icon">✧</div><h3>Your gallery starts here</h3><p class="muted">Upload your first photo or video. It will be stored in your cloud account.</p><label for="fileInput" class="primary-btn compact">Upload your first memory ↗</label></div>
+      <p class="footer-note">NEXORA · PRIVATE BY DESIGN · Keep a separate backup of irreplaceable files.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
